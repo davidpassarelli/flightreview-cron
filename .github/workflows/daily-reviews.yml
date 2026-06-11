@@ -1,0 +1,16 @@
+name: Daily Reviews
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  insert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Edge Function
+        run: |
+          curl -s -X POST \
+            https://qylturemxqlmayxbhkow.supabase.co/functions/v1/insert-daily-reviews \
+            -H "x-cron-secret: ${{ secrets.CRON_SECRET }}"
